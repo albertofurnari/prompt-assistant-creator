@@ -1,0 +1,7 @@
+graft contracts
+include docs/G2_Owner_Decision_Record.md
+include docs/Contract_Provenance_Manifest.json
+graft examples
+graft tests
+include src/pac_sdk/py.typed
+global-exclude __pycache__ *.pyc

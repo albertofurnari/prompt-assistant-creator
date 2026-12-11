@@ -1,0 +1,292 @@
+{
+  "actual_consumer_qualification": "NOT_RUN",
+  "adversarial_schema_cases": [
+    {
+      "id": "RT-SC-01",
+      "matches_expected": true,
+      "schema": "validation-result.schema.json",
+      "valid_in_1_0_1": false
+    },
+    {
+      "id": "RT-SC-02",
+      "matches_expected": true,
+      "schema": "validation-result.schema.json",
+      "valid_in_1_0_1": false
+    },
+    {
+      "id": "RT-SC-03",
+      "matches_expected": true,
+      "schema": "validation-result.schema.json",
+      "valid_in_1_0_1": false
+    },
+    {
+      "id": "RT-SC-04",
+      "matches_expected": true,
+      "schema": "structural-analysis.schema.json",
+      "valid_in_1_0_1": false
+    },
+    {
+      "id": "RT-SC-05",
+      "matches_expected": true,
+      "schema": "structural-analysis.schema.json",
+      "valid_in_1_0_1": false
+    },
+    {
+      "id": "RT-SC-06",
+      "matches_expected": true,
+      "schema": "structural-analysis.schema.json",
+      "valid_in_1_0_1": false
+    },
+    {
+      "id": "RT-SC-07",
+      "matches_expected": true,
+      "schema": "validation-result.schema.json",
+      "valid_in_1_0_1": true
+    },
+    {
+      "id": "RT-SC-08",
+      "matches_expected": true,
+      "schema": "validation-result.schema.json",
+      "valid_in_1_0_1": true
+    },
+    {
+      "id": "RT-SC-09",
+      "matches_expected": true,
+      "schema": "structural-analysis.schema.json",
+      "valid_in_1_0_1": true
+    },
+    {
+      "id": "RT-SC-10",
+      "matches_expected": true,
+      "schema": "structural-analysis.schema.json",
+      "valid_in_1_0_1": false
+    }
+  ],
+  "cleanroom_1_0_1_vectors_and_cross_bundle": [
+    {
+      "candidate_artifact_digest_matches_codex": true,
+      "cross_bundle_100_to_101_stage3_unsupported": true,
+      "spec_body_preserved": true,
+      "vector": "G01"
+    },
+    {
+      "candidate_artifact_digest_matches_codex": true,
+      "cross_bundle_100_to_101_stage3_unsupported": true,
+      "spec_body_preserved": true,
+      "vector": "G04"
+    },
+    {
+      "candidate_artifact_digest_matches_codex": true,
+      "cross_bundle_100_to_101_stage3_unsupported": true,
+      "spec_body_preserved": true,
+      "vector": "G05"
+    },
+    {
+      "candidate_artifact_digest_matches_codex": true,
+      "cross_bundle_100_to_101_stage3_unsupported": true,
+      "spec_body_preserved": true,
+      "vector": "G06"
+    },
+    {
+      "candidate_artifact_digest_matches_codex": true,
+      "cross_bundle_100_to_101_stage3_unsupported": true,
+      "spec_body_preserved": true,
+      "vector": "G07"
+    }
+  ],
+  "dual_registry_distinct_ids": 12,
+  "dual_registry_sc_isolation": {
+    "SC-01": {
+      "valid_in_1_0_0": true,
+      "valid_in_1_0_1": false
+    },
+    "SC-02": {
+      "valid_in_1_0_0": true,
+      "valid_in_1_0_1": false
+    },
+    "SC-03": {
+      "valid_in_1_0_0": true,
+      "valid_in_1_0_1": false
+    },
+    "SC-04": {
+      "valid_in_1_0_0": true,
+      "valid_in_1_0_1": false
+    },
+    "SC-05": {
+      "valid_in_1_0_0": true,
+      "valid_in_1_0_1": true
+    },
+    "SC-06": {
+      "valid_in_1_0_0": true,
+      "valid_in_1_0_1": true
+    }
+  },
+  "implementation_verification": "IMPLEMENTATION_VERIFICATION_REQUIRED",
+  "independent_stage_precedence": [
+    {
+      "codes": [
+        "INVALID_ARTIFACT_SHAPE"
+      ],
+      "id": "RT-MV-01",
+      "matches_expected": true,
+      "path": null,
+      "stage": "1"
+    },
+    {
+      "codes": [
+        "UNSUPPORTED_BUNDLE"
+      ],
+      "id": "RT-MV-02",
+      "matches_expected": true,
+      "path": null,
+      "stage": "2"
+    },
+    {
+      "codes": [
+        "BODY_DIGEST_MISMATCH",
+        "ARTIFACT_DIGEST_MISMATCH"
+      ],
+      "id": "RT-MV-03",
+      "matches_expected": true,
+      "path": null,
+      "stage": "2"
+    },
+    {
+      "codes": [
+        "UNSUPPORTED_BUNDLE"
+      ],
+      "id": "RT-MV-04",
+      "matches_expected": true,
+      "path": null,
+      "stage": "3"
+    },
+    {
+      "codes": [
+        "INVALID_FRAMING"
+      ],
+      "id": "RT-MV-05",
+      "matches_expected": true,
+      "path": [
+        "body"
+      ],
+      "stage": "4a"
+    },
+    {
+      "codes": [
+        "INVALID_FRAMING"
+      ],
+      "id": "RT-MV-06",
+      "matches_expected": true,
+      "path": [
+        "body"
+      ],
+      "stage": "4b"
+    },
+    {
+      "codes": [
+        "INVALID_RANGE"
+      ],
+      "id": "RT-MV-07",
+      "matches_expected": true,
+      "path": [
+        "hard_clauses"
+      ],
+      "stage": "4c"
+    },
+    {
+      "codes": [
+        "SPEC_MISMATCH"
+      ],
+      "id": "RT-MV-08",
+      "matches_expected": true,
+      "path": null,
+      "stage": "5"
+    },
+    {
+      "codes": [
+        "BUNDLE_VERSION_MISMATCH"
+      ],
+      "id": "RT-MV-09",
+      "matches_expected": true,
+      "path": null,
+      "stage": "6"
+    },
+    {
+      "codes": [
+        "RE_RENDER_MISMATCH"
+      ],
+      "id": "RT-MV-10",
+      "matches_expected": true,
+      "path": null,
+      "stage": "6"
+    }
+  ],
+  "sf_regression_1_0_1": [
+    {
+      "id": "SF-M1-01",
+      "schema_valid_1_0_1": true
+    },
+    {
+      "id": "SF-M1-02",
+      "schema_valid_1_0_1": true
+    },
+    {
+      "id": "SF-M1-03",
+      "schema_valid_1_0_1": true
+    },
+    {
+      "id": "SF-M1-04",
+      "schema_valid_1_0_1": true
+    },
+    {
+      "id": "SF-M1-05",
+      "schema_valid_1_0_1": true
+    },
+    {
+      "id": "SF-M1-06",
+      "schema_valid_1_0_1": true
+    },
+    {
+      "id": "SF-M1-07",
+      "schema_valid_1_0_1": true
+    },
+    {
+      "id": "SF-M1-08",
+      "schema_valid_1_0_1": false
+    }
+  ],
+  "status": "INDEPENDENT_RETEST_VERIFIED",
+  "utf8_and_app_layer_checks": {
+    "bidi_rlo_preserved_after_crlf": true,
+    "body_32769_passes_schema_exceeds_body_bytes": true,
+    "emoji_1025_passes_schema_exceeds_literal_bytes": true,
+    "isolated_cr_detectable_after_crlf": true,
+    "nul_spec_rejected_by_schema": true
+  },
+  "workflow_regression_1_0_1": [
+    {
+      "schema_valid_1_0_1": true,
+      "workflow": "assessment"
+    },
+    {
+      "schema_valid_1_0_1": true,
+      "workflow": "implementation"
+    },
+    {
+      "schema_valid_1_0_1": true,
+      "workflow": "independent_review"
+    },
+    {
+      "schema_valid_1_0_1": true,
+      "workflow": "remediation"
+    },
+    {
+      "schema_valid_1_0_1": true,
+      "workflow": "retest"
+    },
+    {
+      "schema_valid_1_0_1": true,
+      "workflow": "adjudication"
+    }
+  ]
+}

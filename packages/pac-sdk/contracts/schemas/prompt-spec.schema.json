@@ -1,0 +1,189 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://pac.invalid/schemas/1.0.1/prompt-spec.schema.json",
+  "title": "PromptSpec input shape 1.0.0",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "profile": {
+      "const": "engineering_mandate/1"
+    },
+    "intent": {
+      "$ref": "common.schema.json#/$defs/literal"
+    },
+    "role": {
+      "$ref": "common.schema.json#/$defs/literal"
+    },
+    "objective": {
+      "$ref": "common.schema.json#/$defs/literal"
+    },
+    "scope": {
+      "type": "object",
+      "properties": {
+        "include": {
+          "type": "array",
+          "items": {
+            "$ref": "common.schema.json#/$defs/literal"
+          },
+          "maxItems": 64,
+          "default": []
+        },
+        "exclude": {
+          "type": "array",
+          "items": {
+            "$ref": "common.schema.json#/$defs/literal"
+          },
+          "maxItems": 64,
+          "default": []
+        }
+      },
+      "required": [],
+      "additionalProperties": false,
+      "default": {
+        "include": [],
+        "exclude": []
+      }
+    },
+    "context": {
+      "$ref": "common.schema.json#/$defs/literal"
+    },
+    "audience": {
+      "$ref": "common.schema.json#/$defs/literal"
+    },
+    "key_points": {
+      "type": "array",
+      "items": {
+        "$ref": "common.schema.json#/$defs/literal"
+      },
+      "maxItems": 64,
+      "default": []
+    },
+    "inputs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "$ref": "common.schema.json#/$defs/id"
+          },
+          "description": {
+            "$ref": "common.schema.json#/$defs/literal"
+          }
+        },
+        "required": [
+          "id",
+          "description"
+        ],
+        "additionalProperties": false
+      },
+      "maxItems": 64,
+      "default": []
+    },
+    "normative_references": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "$ref": "common.schema.json#/$defs/id"
+          },
+          "reference": {
+            "$ref": "common.schema.json#/$defs/literal"
+          }
+        },
+        "required": [
+          "id",
+          "reference"
+        ],
+        "additionalProperties": false
+      },
+      "maxItems": 64,
+      "default": []
+    },
+    "preconditions": {
+      "type": "array",
+      "items": {
+        "$ref": "common.schema.json#/$defs/literal"
+      },
+      "maxItems": 64,
+      "default": []
+    },
+    "constraints": {
+      "type": "array",
+      "items": {
+        "$ref": "common.schema.json#/$defs/constraint"
+      },
+      "maxItems": 64,
+      "default": []
+    },
+    "deliverables": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "$ref": "common.schema.json#/$defs/id"
+          },
+          "description": {
+            "$ref": "common.schema.json#/$defs/literal"
+          }
+        },
+        "required": [
+          "id",
+          "description"
+        ],
+        "additionalProperties": false
+      },
+      "maxItems": 64,
+      "default": []
+    },
+    "quality_gates": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "$ref": "common.schema.json#/$defs/id"
+          },
+          "criterion": {
+            "$ref": "common.schema.json#/$defs/literal"
+          }
+        },
+        "required": [
+          "id",
+          "criterion"
+        ],
+        "additionalProperties": false
+      },
+      "maxItems": 64,
+      "default": []
+    },
+    "postconditions": {
+      "type": "array",
+      "items": {
+        "$ref": "common.schema.json#/$defs/literal"
+      },
+      "maxItems": 64,
+      "default": []
+    },
+    "stop_conditions": {
+      "type": "array",
+      "items": {
+        "$ref": "common.schema.json#/$defs/literal"
+      },
+      "maxItems": 64,
+      "default": []
+    },
+    "output_format": {
+      "const": "plain_text",
+      "default": "plain_text"
+    }
+  },
+  "required": [
+    "schema_version",
+    "profile"
+  ],
+  "additionalProperties": false
+}

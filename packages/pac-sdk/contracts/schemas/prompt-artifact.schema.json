@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://pac.invalid/schemas/1.0.1/prompt-artifact.schema.json",
+  "title": "PromptArtifact 1.0.0",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "authority": {
+      "const": "none"
+    },
+    "body": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 131072
+    },
+    "hard_clauses": {
+      "type": "array",
+      "items": {
+        "$ref": "common.schema.json#/$defs/hard_clause_range"
+      },
+      "maxItems": 64,
+      "minItems": 1
+    },
+    "provenance": {
+      "$ref": "common.schema.json#/$defs/provenance"
+    },
+    "body_digest": {
+      "$ref": "common.schema.json#/$defs/digest"
+    },
+    "artifact_digest": {
+      "$ref": "common.schema.json#/$defs/digest"
+    }
+  },
+  "required": [
+    "schema_version",
+    "authority",
+    "body",
+    "hard_clauses",
+    "provenance",
+    "body_digest",
+    "artifact_digest"
+  ],
+  "additionalProperties": false
+}

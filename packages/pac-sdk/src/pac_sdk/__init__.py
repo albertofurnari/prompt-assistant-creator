@@ -1,0 +1,50 @@
+"""Typed offline engineering mandate SDK."""
+
+from ._artifact import compose, validate_artifact
+from ._domain import analyze_structure, parse_spec_json, validate
+from ._models import (
+    DescribedItem,
+    ErrorContract,
+    HardClauseRange,
+    Level,
+    NormativeReference,
+    PromptArtifact,
+    PromptConstraint,
+    PromptConstraints,
+    PromptOptimizerError,
+    PromptScope,
+    PromptSection,
+    PromptSpec,
+    ProvenanceMetadata,
+    QualityGate,
+    StructuralAnalysis,
+    ValidationIssue,
+    ValidationResult,
+    VersionBundle,
+)
+
+__all__ = (
+    "DescribedItem",
+    "ErrorContract",
+    "HardClauseRange",
+    "Level",
+    "NormativeReference",
+    "PromptArtifact",
+    "PromptConstraint",
+    "PromptConstraints",
+    "PromptOptimizerError",
+    "PromptScope",
+    "PromptSection",
+    "PromptSpec",
+    "ProvenanceMetadata",
+    "QualityGate",
+    "StructuralAnalysis",
+    "ValidationIssue",
+    "ValidationResult",
+    "VersionBundle",
+    "analyze_structure",
+    "compose",
+    "parse_spec_json",
+    "validate",
+    "validate_artifact",
+)

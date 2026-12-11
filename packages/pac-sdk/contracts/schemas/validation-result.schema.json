@@ -1,0 +1,264 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://pac.invalid/schemas/1.0.1/validation-result.schema.json",
+  "title": "ValidationResult 1.0.0",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "target": {
+      "type": "string",
+      "enum": [
+        "spec",
+        "artifact"
+      ]
+    },
+    "level": {
+      "type": "string",
+      "enum": [
+        "draft",
+        "delivery"
+      ]
+    },
+    "valid": {
+      "type": "boolean"
+    },
+    "assurance": {
+      "type": "string",
+      "enum": [
+        "none",
+        "spec_rules",
+        "artifact_self",
+        "expected_source"
+      ]
+    },
+    "issues": {
+      "type": "array",
+      "items": {
+        "$ref": "common.schema.json#/$defs/issue"
+      },
+      "maxItems": 32
+    }
+  },
+  "required": [
+    "schema_version",
+    "target",
+    "level",
+    "valid",
+    "assurance",
+    "issues"
+  ],
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "target": {
+            "const": "artifact"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "level": {
+            "const": "delivery"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "valid": {
+            "const": true
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "assurance": {
+            "type": "string",
+            "enum": [
+              "spec_rules",
+              "artifact_self",
+              "expected_source"
+            ]
+          },
+          "issues": {
+            "not": {
+              "contains": {
+                "properties": {
+                  "severity": {
+                    "const": "error"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "assurance": {
+            "const": "none"
+          },
+          "issues": {
+            "contains": {
+              "properties": {
+                "severity": {
+                  "const": "error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "assurance": {
+            "const": "spec_rules"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "target": {
+            "const": "spec"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "assurance": {
+            "type": "string",
+            "enum": [
+              "artifact_self",
+              "expected_source"
+            ]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "target": {
+            "const": "artifact"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "target": {
+            "const": "spec"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "issues": {
+            "items": {
+              "properties": {
+                "code": {
+                  "enum": [
+                    "REQUIRED_FIELD",
+                    "EMPTY_TEXT",
+                    "DUPLICATE_ID",
+                    "DUPLICATE_SCOPE_ENTRY",
+                    "SCOPE_CONFLICT",
+                    "ISSUE_LIMIT"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "target": {
+            "const": "artifact"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "issues": {
+            "items": {
+              "properties": {
+                "code": {
+                  "enum": [
+                    "BODY_DIGEST_MISMATCH",
+                    "ARTIFACT_DIGEST_MISMATCH",
+                    "UNSUPPORTED_BUNDLE",
+                    "INVALID_FRAMING",
+                    "INVALID_RANGE",
+                    "SPEC_MISMATCH",
+                    "BUNDLE_VERSION_MISMATCH",
+                    "RE_RENDER_MISMATCH"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "assurance": {
+            "const": "expected_source"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "issues": {
+            "not": {
+              "contains": {
+                "properties": {
+                  "code": {
+                    "const": "BUNDLE_VERSION_MISMATCH"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "issues": {
+            "contains": {
+              "properties": {
+                "code": {
+                  "const": "BUNDLE_VERSION_MISMATCH"
+                },
+                "severity": {
+                  "const": "warning"
+                }
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "assurance": {
+            "const": "artifact_self"
+          }
+        }
+      }
+    }
+  ]
+}

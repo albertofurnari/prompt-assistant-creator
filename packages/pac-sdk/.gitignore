@@ -1,0 +1,10 @@
+/.qualification/
+/build/
+/dist/
+/src/*.egg-info/
+__pycache__/
+.coverage*
+.pytest_cache/
+.hypothesis/
+.mypy_cache/
+.ruff_cache/

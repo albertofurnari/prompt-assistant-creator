@@ -1,0 +1,19 @@
+{
+  "version": "1.0.0",
+  "spec_raw_bytes": 65536,
+  "spec_canonical_bytes": 65536,
+  "artifact_raw_bytes": 262144,
+  "artifact_canonical_bytes": 262144,
+  "body_bytes": 131072,
+  "literal_bytes": 4096,
+  "spec_literal_total_bytes": 49152,
+  "key_bytes": 64,
+  "depth": 8,
+  "object_members": 32,
+  "array_items": 64,
+  "tokens": 8192,
+  "decoded_string_bytes_spec": 4096,
+  "decoded_string_bytes_artifact": 131072,
+  "unsigned_decimal_digits": 6,
+  "issues": 32
+}

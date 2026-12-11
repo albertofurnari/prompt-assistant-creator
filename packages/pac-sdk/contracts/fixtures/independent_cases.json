@@ -1,0 +1,469 @@
+{
+  "suite": "PAC-03-REV Independent Contract Counterexamples & Verification Cases",
+  "version": "1.0.0",
+  "notes": "Contains only independent counterexamples, extra edge fixtures, and workflow-coverage samples not duplicated from PAC-03_Contracts.",
+  "schema_laxity_counterexamples": [
+    {
+      "id": "SC-01",
+      "schema": "structural-analysis.schema.json",
+      "description": "Empty sections=[] and entries=0 accepted by schema despite 01:38,44 requiring only non-empty sections including materialized output_format.",
+      "payload": {
+        "schema_version": "1.0.0",
+        "profile": "engineering_mandate/1",
+        "sections": [
+          {
+            "name": "intent",
+            "entries": 0
+          },
+          {
+            "name": "intent",
+            "entries": 0
+          }
+        ],
+        "validation": {
+          "schema_version": "1.0.0",
+          "target": "spec",
+          "level": "delivery",
+          "valid": true,
+          "assurance": "spec_rules",
+          "issues": []
+        }
+      },
+      "expected_schema_outcome": "VALID_ANOMALY",
+      "contract_ref": "01_Public_API_and_Domain_Contracts.md:38,44"
+    },
+    {
+      "id": "SC-02",
+      "schema": "validation-result.schema.json",
+      "description": "assurance='expected_source' with valid=True and BUNDLE_VERSION_MISMATCH warning accepted by schema despite 03:47,54 requiring valid=False, assurance='none', severity='error'.",
+      "payload": {
+        "schema_version": "1.0.0",
+        "target": "artifact",
+        "level": "delivery",
+        "valid": true,
+        "assurance": "expected_source",
+        "issues": [
+          {
+            "code": "BUNDLE_VERSION_MISMATCH",
+            "severity": "warning",
+            "path": [
+              "provenance",
+              "bundle"
+            ]
+          }
+        ]
+      },
+      "expected_schema_outcome": "VALID_ANOMALY",
+      "contract_ref": "03_Serialization_Determinism_and_Provenance.md:47,54"
+    },
+    {
+      "id": "SC-03",
+      "schema": "validation-result.schema.json",
+      "description": "target='spec' accepted with artifact-only diagnostic code BODY_DIGEST_MISMATCH.",
+      "payload": {
+        "schema_version": "1.0.0",
+        "target": "spec",
+        "level": "delivery",
+        "valid": false,
+        "assurance": "none",
+        "issues": [
+          {
+            "code": "BODY_DIGEST_MISMATCH",
+            "severity": "error",
+            "path": [
+              "body_digest"
+            ]
+          }
+        ]
+      },
+      "expected_schema_outcome": "VALID_ANOMALY",
+      "contract_ref": "01_Public_API_and_Domain_Contracts.md:43; schemas/error-catalog.json"
+    },
+    {
+      "id": "SC-04",
+      "schema": "prompt-artifact.schema.json",
+      "description": "hard_clause_range.utf8_byte_end=0 with start=5>end=0 and NUL byte in body accepted by JSON Schema; relies entirely on app-layer Stage 4.",
+      "expected_schema_outcome": "VALID_APP_LAYER_ONLY",
+      "contract_ref": "03_Serialization_Determinism_and_Provenance.md:31,47; schemas/common.schema.json:242"
+    },
+    {
+      "id": "SC-05",
+      "schema": "prompt-spec.schema.json",
+      "description": "4096-codepoint multibyte emoji string (16384 UTF-8 bytes > literal_bytes 4096) passes JSON Schema maxLength=4096.",
+      "expected_schema_outcome": "VALID_APP_LAYER_ONLY",
+      "contract_ref": "02_Error_and_Security_Contracts.md:18; schemas/common.schema.json:9; schemas/m1-limits.json:7"
+    },
+    {
+      "id": "SC-06",
+      "schema": "prompt-spec.schema.json",
+      "description": "Isolated CR ('a\\rb') and Unicode bidi control RLO (U+202E) pass common.schema.json literal pattern.",
+      "expected_schema_outcome": "VALID_APP_LAYER_ONLY",
+      "contract_ref": "02_Error_and_Security_Contracts.md:8; 03_Serialization_Determinism_and_Provenance.md:7"
+    }
+  ],
+  "independent_boundary_cases": [
+    {
+      "id": "IB-01",
+      "kind": "numeric_negative_zero",
+      "raw_ascii": "{\"a\":-0}",
+      "expected_code": "INVALID_NUMBER",
+      "contract_ref": "02:7"
+    },
+    {
+      "id": "IB-02",
+      "kind": "numeric_leading_zero",
+      "raw_ascii": "{\"a\":01}",
+      "expected_code": "INVALID_NUMBER",
+      "contract_ref": "02:7 (note: RFC 8259 syntax error classified as INVALID_NUMBER by PAC-03)"
+    },
+    {
+      "id": "IB-03",
+      "kind": "numeric_7_digits",
+      "raw_ascii": "{\"a\":1000000}",
+      "expected_code": "INVALID_NUMBER",
+      "contract_ref": "02:7; m1-limits.json unsigned_decimal_digits=6"
+    },
+    {
+      "id": "IB-04",
+      "kind": "numeric_float",
+      "raw_ascii": "{\"a\":1.0}",
+      "expected_code": "INVALID_NUMBER",
+      "contract_ref": "02:7"
+    },
+    {
+      "id": "IB-05",
+      "kind": "numeric_nan_infinity",
+      "raw_ascii": "{\"a\":NaN}",
+      "expected_code": "INVALID_NUMBER",
+      "contract_ref": "02:7"
+    },
+    {
+      "id": "IB-06",
+      "kind": "reversed_surrogate_pair",
+      "raw_ascii": "{\"intent\":\"\\uDC00\\uD800\"}",
+      "expected_code": "INVALID_JSON",
+      "contract_ref": "02:6"
+    },
+    {
+      "id": "IB-07",
+      "kind": "lone_low_surrogate",
+      "raw_ascii": "{\"intent\":\"\\uDC00\"}",
+      "expected_code": "INVALID_JSON",
+      "contract_ref": "02:6"
+    },
+    {
+      "id": "IB-08",
+      "kind": "valid_surrogate_pair_vs_decoded_bytes",
+      "raw_ascii": "{\"intent\":\"\\uD83D\\uDE00\"}",
+      "expected_decoded_utf8_bytes": 4,
+      "contract_ref": "02:6"
+    },
+    {
+      "id": "IB-09",
+      "kind": "key_exceeding_64_utf8_bytes",
+      "key_len_bytes": 65,
+      "expected_code": "FIELD_LIMIT",
+      "contract_ref": "02:10,18; m1-limits.json key_bytes=64"
+    },
+    {
+      "id": "IB-10",
+      "kind": "canonical_expansion_past_65536_via_omitted_defaults",
+      "expected_code": "INPUT_TOO_LARGE",
+      "contract_ref": "02:16"
+    }
+  ],
+  "multi_violation_cross_bundle_matrix": [
+    {
+      "id": "MV-01",
+      "scenario": "unknown_canonical_plus_corrupt_body_digest_plus_wrong_expected_spec",
+      "stage_order_ref": "03:47 stage (2)",
+      "expected_first_diagnostic": [
+        "UNSUPPORTED_BUNDLE"
+      ],
+      "rationale": "Stage (2) stops immediately on canonical!='pac-json/1' before attempting digest recomputation."
+    },
+    {
+      "id": "MV-02",
+      "scenario": "tampered_body_plus_wrong_expected_spec_plus_alt_engine",
+      "stage_order_ref": "03:47 stage (2)",
+      "expected_first_diagnostic": [
+        "BODY_DIGEST_MISMATCH",
+        "ARTIFACT_DIGEST_MISMATCH"
+      ],
+      "rationale": "Digest integrity checks precede bundle compatibility, framing, and expected_spec comparison."
+    },
+    {
+      "id": "MV-03",
+      "scenario": "unknown_framing_rehashed_valid_digests_plus_wrong_expected_spec",
+      "stage_order_ref": "03:47 stage (3)",
+      "expected_first_diagnostic": [
+        "UNSUPPORTED_BUNDLE"
+      ],
+      "rationale": "Digests pass under pac-json/1, then Stage (3) rejects unsupported framing before Stage (4)/(5)."
+    },
+    {
+      "id": "MV-04",
+      "scenario": "alt_engine_rehashed_valid_digests_plus_invalid_range_plus_wrong_expected_spec",
+      "stage_order_ref": "03:47 stage (4)",
+      "expected_first_diagnostic": [
+        "INVALID_RANGE"
+      ],
+      "rationale": "Compatible engine diff passes Stage (3), then Stage (4) catches invalid range before Stage (5) SPEC_MISMATCH."
+    },
+    {
+      "id": "MV-05",
+      "scenario": "alt_engine_rehashed_valid_digests_valid_frame_plus_missing_deliverable_in_body",
+      "stage_order_ref": "03:47 stage (4) — AMBIGUITY FND-003",
+      "expected_first_diagnostic": [
+        "INVALID_FRAMING (or REQUIRED_FIELD if ambiguous)"
+      ],
+      "rationale": "Demonstrates PAC-03-REV-FND-003: 03:47 groups 'regole delivery' under Stage (4) frame/projection failure without an explicit A-vector."
+    }
+  ],
+  "workflow_coverage_samples": [
+    {
+      "workflow": "assessment",
+      "spec": {
+        "schema_version": "1.0.0",
+        "profile": "engineering_mandate/1",
+        "intent": "Eseguire assessment tecnico della baseline legacy",
+        "role": "Primary Engineering Agent",
+        "objective": "Inventario tecnico, rischi e dipendenze del repository legacy",
+        "scope": {
+          "include": [
+            "Analisi statica read-only del repository"
+          ],
+          "exclude": [
+            "Modifiche al codice sorgente"
+          ]
+        },
+        "inputs": [
+          {
+            "id": "IN01",
+            "description": "Commit HEAD legacy verificato"
+          }
+        ],
+        "constraints": [
+          {
+            "id": "C01",
+            "kind": "hard",
+            "clause": "Accesso esclusivamente read-only"
+          }
+        ],
+        "deliverables": [
+          {
+            "id": "D01",
+            "description": "Dossier assessment congelato con SHA256SUMS"
+          }
+        ],
+        "quality_gates": [
+          {
+            "id": "QG01",
+            "criterion": "Evidenze riproducibili e zero diff sul repo"
+          }
+        ],
+        "stop_conditions": [
+          "Interrompere dopo freeze e handover"
+        ]
+      }
+    },
+    {
+      "workflow": "implementation",
+      "spec": {
+        "schema_version": "1.0.0",
+        "profile": "engineering_mandate/1",
+        "intent": "Implementare slice M1 approvata",
+        "role": "Primary Engineering Agent",
+        "objective": "Realizzare Slice 1 packaging e parser bounded in worktree isolato",
+        "scope": {
+          "include": [
+            "Package pac_sdk offline-first M1"
+          ],
+          "exclude": [
+            "Adapter LLM M2 e CLI legacy"
+          ]
+        },
+        "preconditions": [
+          "G1 ratificato e G2 autorizzato dal titolare"
+        ],
+        "constraints": [
+          {
+            "id": "C01",
+            "kind": "hard",
+            "clause": "Nessuna dipendenza SDK provider o egress"
+          }
+        ],
+        "deliverables": [
+          {
+            "id": "D01",
+            "description": "Wheel installabile da sdist e test suite"
+          }
+        ],
+        "quality_gates": [
+          {
+            "id": "QG01",
+            "criterion": "Smoke test wheel fuori tree e coverage >= 90%"
+          }
+        ],
+        "postconditions": [
+          "Legacy invariato"
+        ]
+      }
+    },
+    {
+      "workflow": "independent_review",
+      "spec": {
+        "schema_version": "1.0.0",
+        "profile": "engineering_mandate/1",
+        "intent": "Revisione antagonista indipendente dei contratti",
+        "role": "Independent Review Agent",
+        "objective": "Falsificare assunzioni e qualificare readiness G1",
+        "scope": {
+          "include": [
+            "Verifica manifest, schemi, fixture e controesempi"
+          ],
+          "exclude": [
+            "Modifica artefatti PAC-03"
+          ]
+        },
+        "normative_references": [
+          {
+            "id": "NR01",
+            "reference": "PAC-01_Adjudication/Ratified_Baseline_v1.1.0.md"
+          }
+        ],
+        "constraints": [
+          {
+            "id": "C01",
+            "kind": "hard",
+            "clause": "Non approvare decisioni per conto del titolare"
+          }
+        ],
+        "deliverables": [
+          {
+            "id": "D01",
+            "description": "Pacchetto PAC-03_Independent_Review con SHA256SUMS"
+          }
+        ],
+        "quality_gates": [
+          {
+            "id": "QG01",
+            "criterion": "Controesempi riproducibili e zero leaks"
+          }
+        ]
+      }
+    },
+    {
+      "workflow": "remediation",
+      "spec": {
+        "schema_version": "1.0.0",
+        "profile": "engineering_mandate/1",
+        "intent": "Chiudere i finding bloccanti emersi in review",
+        "role": "Primary Engineering Agent",
+        "objective": "Produrre pacchetto di remediation circoscritto ai finding",
+        "scope": {
+          "include": [
+            "Riconciliazione finding e aggiornamento schemi candidati"
+          ],
+          "exclude": [
+            "Riapertura decisioni G0 ratificate"
+          ]
+        },
+        "constraints": [
+          {
+            "id": "C01",
+            "kind": "hard",
+            "clause": "Preservare i pacchetti congelati precedenti"
+          }
+        ],
+        "deliverables": [
+          {
+            "id": "D01",
+            "description": "Pacchetto remediation tracciabile per finding"
+          }
+        ],
+        "quality_gates": [
+          {
+            "id": "QG01",
+            "criterion": "Ogni finding bloccante mappato a criterio di chiusura"
+          }
+        ]
+      }
+    },
+    {
+      "workflow": "retest",
+      "spec": {
+        "schema_version": "1.0.0",
+        "profile": "engineering_mandate/1",
+        "intent": "Qualificare in modo incrementale le remediation",
+        "role": "Independent Review Agent",
+        "objective": "Verificare chiusura dei finding senza ripetere l'assessment",
+        "scope": {
+          "include": [
+            "Verifiche incrementali RT e manifest"
+          ],
+          "exclude": [
+            "Implementazione correttiva"
+          ]
+        },
+        "constraints": [
+          {
+            "id": "C01",
+            "kind": "hard",
+            "clause": "Non attribuire PASS a verifiche non eseguite"
+          }
+        ],
+        "deliverables": [
+          {
+            "id": "D01",
+            "description": "Verdict di retest e registro divergenze residue"
+          }
+        ],
+        "quality_gates": [
+          {
+            "id": "QG01",
+            "criterion": "Verifica integrità manifest e coerenza baseline"
+          }
+        ]
+      }
+    },
+    {
+      "workflow": "adjudication",
+      "spec": {
+        "schema_version": "1.0.0",
+        "profile": "engineering_mandate/1",
+        "intent": "Registrare il verbale formale delle decisioni del titolare",
+        "role": "Governance Recorder",
+        "objective": "Congelare le scelte ratificate dal titolare nel registro normativo",
+        "scope": {
+          "include": [
+            "Verbale di gate e aggiornamento registro decisionale"
+          ],
+          "exclude": [
+            "Approvazione autonoma di scelte pendenti"
+          ]
+        },
+        "audience": "Architecture Authority",
+        "constraints": [
+          {
+            "id": "C01",
+            "kind": "hard",
+            "clause": "Applicare solo disposizioni esplicitamente approvate"
+          }
+        ],
+        "deliverables": [
+          {
+            "id": "D01",
+            "description": "Owner Decision Record e Decision Register aggiornato"
+          }
+        ],
+        "quality_gates": [
+          {
+            "id": "QG01",
+            "criterion": "Nessuna approvazione implicita e integrità SHA-256"
+          }
+        ]
+      }
+    }
+  ]
+}

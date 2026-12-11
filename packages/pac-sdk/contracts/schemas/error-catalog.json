@@ -1,0 +1,39 @@
+{
+  "version": "1.0.0",
+  "exceptions": {
+    "INVALID_ARGUMENT": "Argomento non supportato",
+    "INPUT_TOO_LARGE": "Input oltre il limite di byte",
+    "INVALID_UTF8": "Encoding UTF-8 non valido",
+    "INVALID_JSON": "JSON non valido",
+    "DEPTH_LIMIT": "Profondità oltre il limite",
+    "COLLECTION_LIMIT": "Collezione oltre il limite",
+    "TOKEN_LIMIT": "Numero di token oltre il limite",
+    "DUPLICATE_KEY": "Chiave JSON duplicata",
+    "INVALID_NUMBER": "Numero JSON non ammesso",
+    "FIELD_LIMIT": "Campo oltre il limite",
+    "UNSUPPORTED_SCHEMA_VERSION": "Versione dello schema non supportata",
+    "UNSUPPORTED_PROFILE": "Profilo non supportato",
+    "INVALID_SPEC_SHAPE": "Forma della specifica non valida",
+    "INVALID_ARTIFACT_SHAPE": "Forma dell'artefatto non valida",
+    "INVALID_SPEC": "Specifica non valida per l'operazione",
+    "INVALID_ARTIFACT": "Artefatto composto non valido",
+    "OUTPUT_LIMIT": "Output composto oltre il limite",
+    "INTERNAL_ERROR": "Errore interno"
+  },
+  "diagnostics": {
+    "REQUIRED_FIELD": "Campo o elemento richiesto",
+    "EMPTY_TEXT": "Testo privo di contenuto",
+    "DUPLICATE_ID": "Identificatore duplicato nella sezione",
+    "DUPLICATE_SCOPE_ENTRY": "Voce di scope duplicata",
+    "SCOPE_CONFLICT": "Inclusione ed esclusione incompatibili",
+    "ISSUE_LIMIT": "Elenco diagnostico troncato",
+    "BODY_DIGEST_MISMATCH": "Digest del corpo incoerente",
+    "ARTIFACT_DIGEST_MISMATCH": "Digest dell'artefatto incoerente",
+    "UNSUPPORTED_BUNDLE": "Bundle non verificabile da questo validatore",
+    "INVALID_FRAMING": "Framing o proiezione strutturale non valida",
+    "INVALID_RANGE": "Inventario clausole non valido",
+    "SPEC_MISMATCH": "Digest della fonte attesa diverso",
+    "BUNDLE_VERSION_MISMATCH": "Bundle diverso da quello di ricomposizione",
+    "RE_RENDER_MISMATCH": "Artefatto diverso dalla ricomposizione attesa"
+  }
+}

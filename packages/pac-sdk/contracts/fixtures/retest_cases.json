@@ -1,0 +1,281 @@
+{
+  "suite": "PAC-03-RETEST Independent Incremental Counterexamples (RT-G2-01..05)",
+  "version": "1.0.0",
+  "notes": "Additive independent adversarial cases not duplicating PAC-03_Contracts or PAC-03_Adjudication fixtures.",
+  "adversarial_schema_cases": [
+    {
+      "id": "RT-SC-01",
+      "schema": "validation-result.schema.json",
+      "description": "Invalid artifact result mixing error (BODY_DIGEST_MISMATCH) and warning (BUNDLE_VERSION_MISMATCH) must be rejected by 1.0.1.",
+      "expected_valid_1_0_1": false,
+      "payload": {
+        "schema_version": "1.0.0",
+        "target": "artifact",
+        "level": "delivery",
+        "valid": false,
+        "assurance": "none",
+        "issues": [
+          {"code": "BODY_DIGEST_MISMATCH", "severity": "error", "path": ["body_digest"]},
+          {"code": "BUNDLE_VERSION_MISMATCH", "severity": "warning", "path": ["provenance", "bundle"]}
+        ]
+      }
+    },
+    {
+      "id": "RT-SC-02",
+      "schema": "validation-result.schema.json",
+      "description": "Spec result valid=True with ISSUE_LIMIT warning must be rejected.",
+      "expected_valid_1_0_1": false,
+      "payload": {
+        "schema_version": "1.0.0",
+        "target": "spec",
+        "level": "delivery",
+        "valid": true,
+        "assurance": "spec_rules",
+        "issues": [
+          {"code": "ISSUE_LIMIT", "severity": "warning", "path": []}
+        ]
+      }
+    },
+    {
+      "id": "RT-SC-03",
+      "schema": "validation-result.schema.json",
+      "description": "Artifact result with spec-only ISSUE_LIMIT error must be rejected by 1.0.1.",
+      "expected_valid_1_0_1": false,
+      "payload": {
+        "schema_version": "1.0.0",
+        "target": "artifact",
+        "level": "delivery",
+        "valid": false,
+        "assurance": "none",
+        "issues": [
+          {"code": "ISSUE_LIMIT", "severity": "error", "path": []}
+        ]
+      }
+    },
+    {
+      "id": "RT-SC-04",
+      "schema": "structural-analysis.schema.json",
+      "description": "Scope entries=129 exceeds maximum 128 and must be rejected.",
+      "expected_valid_1_0_1": false,
+      "payload": {
+        "schema_version": "1.0.0",
+        "profile": "engineering_mandate/1",
+        "sections": [
+          {"name": "scope", "entries": 129},
+          {"name": "output_format", "entries": 1}
+        ],
+        "validation": {
+          "schema_version": "1.0.0",
+          "target": "spec",
+          "level": "delivery",
+          "valid": true,
+          "assurance": "spec_rules",
+          "issues": []
+        }
+      }
+    },
+    {
+      "id": "RT-SC-05",
+      "schema": "structural-analysis.schema.json",
+      "description": "output_format entries=2 violates scalar const:1 and must be rejected.",
+      "expected_valid_1_0_1": false,
+      "payload": {
+        "schema_version": "1.0.0",
+        "profile": "engineering_mandate/1",
+        "sections": [
+          {"name": "output_format", "entries": 2}
+        ],
+        "validation": {
+          "schema_version": "1.0.0",
+          "target": "spec",
+          "level": "delivery",
+          "valid": true,
+          "assurance": "spec_rules",
+          "issues": []
+        }
+      }
+    },
+    {
+      "id": "RT-SC-06",
+      "schema": "structural-analysis.schema.json",
+      "description": "StructuralAnalysis embedding validation with target='artifact' must be rejected.",
+      "expected_valid_1_0_1": false,
+      "payload": {
+        "schema_version": "1.0.0",
+        "profile": "engineering_mandate/1",
+        "sections": [
+          {"name": "output_format", "entries": 1}
+        ],
+        "validation": {
+          "schema_version": "1.0.0",
+          "target": "artifact",
+          "level": "delivery",
+          "valid": true,
+          "assurance": "artifact_self",
+          "issues": []
+        }
+      }
+    },
+    {
+      "id": "RT-SC-07",
+      "schema": "validation-result.schema.json",
+      "description": "Clean artifact self-check (valid=True, assurance=artifact_self, issues=[]) must remain valid.",
+      "expected_valid_1_0_1": true,
+      "payload": {
+        "schema_version": "1.0.0",
+        "target": "artifact",
+        "level": "delivery",
+        "valid": true,
+        "assurance": "artifact_self",
+        "issues": []
+      }
+    },
+    {
+      "id": "RT-SC-08",
+      "schema": "validation-result.schema.json",
+      "description": "Stage 2 dual digest failure (BODY + ARTIFACT) must remain valid.",
+      "expected_valid_1_0_1": true,
+      "payload": {
+        "schema_version": "1.0.0",
+        "target": "artifact",
+        "level": "delivery",
+        "valid": false,
+        "assurance": "none",
+        "issues": [
+          {"code": "BODY_DIGEST_MISMATCH", "severity": "error", "path": ["body_digest"]},
+          {"code": "ARTIFACT_DIGEST_MISMATCH", "severity": "error", "path": ["artifact_digest"]}
+        ]
+      }
+    },
+    {
+      "id": "RT-SC-09",
+      "schema": "structural-analysis.schema.json",
+      "description": "Full 16-section valid StructuralAnalysis at max bounds must be accepted.",
+      "expected_valid_1_0_1": true,
+      "payload": {
+        "schema_version": "1.0.0",
+        "profile": "engineering_mandate/1",
+        "sections": [
+          {"name": "intent", "entries": 1},
+          {"name": "role", "entries": 1},
+          {"name": "objective", "entries": 1},
+          {"name": "scope", "entries": 128},
+          {"name": "context", "entries": 1},
+          {"name": "audience", "entries": 1},
+          {"name": "key_points", "entries": 64},
+          {"name": "inputs", "entries": 64},
+          {"name": "normative_references", "entries": 64},
+          {"name": "preconditions", "entries": 64},
+          {"name": "constraints", "entries": 64},
+          {"name": "deliverables", "entries": 64},
+          {"name": "quality_gates", "entries": 64},
+          {"name": "postconditions", "entries": 64},
+          {"name": "stop_conditions", "entries": 64},
+          {"name": "output_format", "entries": 1}
+        ],
+        "validation": {
+          "schema_version": "1.0.0",
+          "target": "spec",
+          "level": "delivery",
+          "valid": true,
+          "assurance": "spec_rules",
+          "issues": []
+        }
+      }
+    },
+    {
+      "id": "RT-SC-10",
+      "schema": "structural-analysis.schema.json",
+      "description": "Duplicate output_format must be rejected (maxContains:1).",
+      "expected_valid_1_0_1": false,
+      "payload": {
+        "schema_version": "1.0.0",
+        "profile": "engineering_mandate/1",
+        "sections": [
+          {"name": "output_format", "entries": 1},
+          {"name": "output_format", "entries": 1}
+        ],
+        "validation": {
+          "schema_version": "1.0.0",
+          "target": "spec",
+          "level": "delivery",
+          "valid": true,
+          "assurance": "spec_rules",
+          "issues": []
+        }
+      }
+    }
+  ],
+  "independent_stage_precedence_cases": [
+    {
+      "id": "RT-MV-01",
+      "modifiers": ["zero_end", "stale_body", "old_rules", "no_deliverable"],
+      "expected_stage": "1",
+      "expected_codes": ["INVALID_ARTIFACT_SHAPE"],
+      "expected_path": null
+    },
+    {
+      "id": "RT-MV-02",
+      "modifiers": ["unknown_codec", "stale_body", "old_rules"],
+      "expected_stage": "2",
+      "expected_codes": ["UNSUPPORTED_BUNDLE"],
+      "expected_path": null
+    },
+    {
+      "id": "RT-MV-03",
+      "modifiers": ["stale_body", "old_rules", "bad_terminal"],
+      "expected_stage": "2",
+      "expected_codes": ["BODY_DIGEST_MISMATCH", "ARTIFACT_DIGEST_MISMATCH"],
+      "expected_path": null
+    },
+    {
+      "id": "RT-MV-04",
+      "modifiers": ["old_rules", "cr_in_payload", "wrong_source"],
+      "expected_stage": "3",
+      "expected_codes": ["UNSUPPORTED_BUNDLE"],
+      "expected_path": null
+    },
+    {
+      "id": "RT-MV-05",
+      "modifiers": ["cr_in_payload", "no_deliverable", "bad_range"],
+      "expected_stage": "4a",
+      "expected_codes": ["INVALID_FRAMING"],
+      "expected_path": ["body"]
+    },
+    {
+      "id": "RT-MV-06",
+      "modifiers": ["blank_role", "bad_range", "wrong_source"],
+      "expected_stage": "4b",
+      "expected_codes": ["INVALID_FRAMING"],
+      "expected_path": ["body"]
+    },
+    {
+      "id": "RT-MV-07",
+      "modifiers": ["alt_engine", "bad_range", "wrong_source"],
+      "expected_stage": "4c",
+      "expected_codes": ["INVALID_RANGE"],
+      "expected_path": ["hard_clauses"]
+    },
+    {
+      "id": "RT-MV-08",
+      "modifiers": ["alt_engine", "wrong_source", "expected_source"],
+      "expected_stage": "5",
+      "expected_codes": ["SPEC_MISMATCH"],
+      "expected_path": null
+    },
+    {
+      "id": "RT-MV-09",
+      "modifiers": ["alt_engine", "expected_source"],
+      "expected_stage": "6",
+      "expected_codes": ["BUNDLE_VERSION_MISMATCH"],
+      "expected_path": null
+    },
+    {
+      "id": "RT-MV-10",
+      "modifiers": ["alt_body_same_bundle", "expected_source"],
+      "expected_stage": "6",
+      "expected_codes": ["RE_RENDER_MISMATCH"],
+      "expected_path": null
+    }
+  ]
+}

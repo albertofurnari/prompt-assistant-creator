@@ -1,0 +1,150 @@
+[
+  {
+    "id": "A01",
+    "vector": "G01",
+    "mutation": "none",
+    "source": "SF-M1-01",
+    "expected": {
+      "valid": true,
+      "assurance": "expected_source",
+      "codes": []
+    }
+  },
+  {
+    "id": "A02",
+    "vector": "G01",
+    "mutation": "one_body_byte_keep_digests",
+    "source": null,
+    "expected": {
+      "valid": false,
+      "assurance": "none",
+      "codes": [
+        "BODY_DIGEST_MISMATCH",
+        "ARTIFACT_DIGEST_MISMATCH"
+      ]
+    }
+  },
+  {
+    "id": "A03",
+    "vector": "G01",
+    "mutation": "provenance_engine_alt_rehash",
+    "source": null,
+    "expected": {
+      "valid": true,
+      "assurance": "artifact_self",
+      "codes": [
+        "BUNDLE_VERSION_MISMATCH"
+      ],
+      "severity": "warning"
+    }
+  },
+  {
+    "id": "A04",
+    "vector": "G01",
+    "mutation": "provenance_engine_alt_rehash",
+    "source": "SF-M1-01",
+    "expected": {
+      "valid": false,
+      "assurance": "none",
+      "codes": [
+        "BUNDLE_VERSION_MISMATCH"
+      ]
+    }
+  },
+  {
+    "id": "A05",
+    "vector": "G01",
+    "mutation": "provenance_engine_alt_rehash",
+    "source": "SF-M1-05",
+    "expected": {
+      "valid": false,
+      "assurance": "none",
+      "codes": [
+        "SPEC_MISMATCH"
+      ]
+    }
+  },
+  {
+    "id": "A06",
+    "vector": "G01",
+    "mutation": "canonical_unknown_rehash",
+    "source": null,
+    "expected": {
+      "valid": false,
+      "assurance": "none",
+      "codes": [
+        "UNSUPPORTED_BUNDLE"
+      ]
+    }
+  },
+  {
+    "id": "A07",
+    "vector": "G07",
+    "mutation": "range_start_inside_codepoint_rehash",
+    "source": null,
+    "expected": {
+      "valid": false,
+      "assurance": "none",
+      "codes": [
+        "INVALID_RANGE"
+      ]
+    }
+  },
+  {
+    "id": "A08",
+    "vector": "G01",
+    "mutation": "alternate_valid_body_preserve_source_claim_rehash",
+    "source": "SF-M1-01",
+    "expected": {
+      "valid": false,
+      "assurance": "none",
+      "codes": [
+        "RE_RENDER_MISMATCH"
+      ]
+    }
+  },
+  {
+    "id": "A09",
+    "vector": "G01",
+    "mutation": "remove_bundle_metadata",
+    "source": null,
+    "expected": {
+      "exception": "INVALID_ARTIFACT_SHAPE"
+    }
+  },
+  {
+    "id": "A10",
+    "vector": "G01",
+    "mutation": "change_schema_version",
+    "source": null,
+    "expected": {
+      "exception": "UNSUPPORTED_SCHEMA_VERSION"
+    }
+  },
+  {
+    "id": "A11",
+    "vector": "G01",
+    "mutation": "alter_frame_header_rehash",
+    "source": null,
+    "expected": {
+      "valid": false,
+      "assurance": "none",
+      "codes": [
+        "INVALID_FRAMING"
+      ]
+    }
+  },
+  {
+    "id": "A12",
+    "vector": "G01",
+    "mutation": "alter_artifact_digest_only",
+    "source": null,
+    "expected": {
+      "valid": false,
+      "assurance": "none",
+      "codes": [
+        "ARTIFACT_DIGEST_MISMATCH"
+      ]
+    }
+  }
+]

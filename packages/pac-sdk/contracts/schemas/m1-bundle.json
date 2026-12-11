@@ -1,0 +1,11 @@
+{
+  "spec_schema": "1.0.0",
+  "artifact_schema": "1.0.0",
+  "profile": "engineering_mandate/1",
+  "engine": "m1-compose/1.0.0",
+  "template": "mandate-template/1.0.0",
+  "rules": "mandate-rules/1.0.1",
+  "config": "mandate-plain/1",
+  "canonical": "pac-json/1",
+  "framing": "pac-frame/1"
+}

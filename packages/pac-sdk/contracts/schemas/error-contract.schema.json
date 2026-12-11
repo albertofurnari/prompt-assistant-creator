@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://pac.invalid/schemas/1.0.1/error-contract.schema.json",
+  "title": "Redacted ErrorContract 1.0.0",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "code": {
+      "type": "string",
+      "enum": [
+        "INVALID_ARGUMENT",
+        "INPUT_TOO_LARGE",
+        "INVALID_UTF8",
+        "INVALID_JSON",
+        "DEPTH_LIMIT",
+        "COLLECTION_LIMIT",
+        "TOKEN_LIMIT",
+        "DUPLICATE_KEY",
+        "INVALID_NUMBER",
+        "FIELD_LIMIT",
+        "UNSUPPORTED_SCHEMA_VERSION",
+        "UNSUPPORTED_PROFILE",
+        "INVALID_SPEC_SHAPE",
+        "INVALID_ARTIFACT_SHAPE",
+        "INVALID_SPEC",
+        "INVALID_ARTIFACT",
+        "OUTPUT_LIMIT",
+        "INTERNAL_ERROR"
+      ]
+    },
+    "path": {
+      "$ref": "common.schema.json#/$defs/path"
+    },
+    "issues": {
+      "type": "array",
+      "items": {
+        "$ref": "common.schema.json#/$defs/issue"
+      },
+      "maxItems": 32
+    }
+  },
+  "required": [
+    "schema_version",
+    "code",
+    "path",
+    "issues"
+  ],
+  "additionalProperties": false
+}

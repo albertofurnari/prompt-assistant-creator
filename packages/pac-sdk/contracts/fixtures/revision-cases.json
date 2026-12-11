@@ -1,0 +1,48 @@
+{
+  "suite": "Contract predicates for FND-001..003, no SDK execution",
+  "schema_subcases": {
+    "SC-01-empty": false,
+    "SC-01-zero": false,
+    "SC-01-repeated-identical": false,
+    "SC-01-repeated-different": false,
+    "SC-01-no-output-format": false,
+    "SC-01-over-limit-sequence": false,
+    "SC-01-over-limit-scalar": false,
+    "SC-02-error-with-assurance": false,
+    "SC-03-cross-target-inverse": false,
+    "SC-04-start-greater-than-positive-end": true,
+    "P-valid-negative-spec": true,
+    "P-valid-negative-artifact-bundle": true,
+    "P-valid-self-warning": true,
+    "P-valid-expected-source": true,
+    "P-valid-minimal-negative-analysis": true,
+    "P-valid-scope-128": true
+  },
+  "unicode_and_boundary": {
+    "EMOJI-1025": {"code_points": 1025, "decoded_bytes": 4100, "sdk_expected": "FIELD_LIMIT"},
+    "BODY-EMOJI-32769": {"code_points": 32769, "decoded_bytes": 131076, "sdk_expected": "FIELD_LIMIT"},
+    "ISOLATED-CR": {"literal": "a\rb", "sdk_expected": "INVALID_SPEC_SHAPE"},
+    "BIDI-ONLY": {"literal": "a\u202eb", "sdk_expected": "PRESERVE_LITERAL"},
+    "CRLF-AND-BIDI": {"literal": "a\r\n\u202eb", "canonical": "a\n\u202eb", "sdk_expected": "PRESERVE_AFTER_CRLF_TO_LF"},
+    "NUL-SPEC": {"literal": "\u0000", "sdk_expected": "INVALID_SPEC_SHAPE"},
+    "IB-06": {"sdk_expected": "INVALID_JSON"},
+    "IB-07": {"sdk_expected": "INVALID_JSON"},
+    "IB-10": {"raw_bytes": 65426, "literal_bytes": 32552, "canonical_bytes": 65582, "sdk_expected": "INPUT_TOO_LARGE"}
+  },
+  "stages": [
+    {"id":"MV-01","modifiers":["unknown_codec","stale_body","wrong_source"],"first":"2","codes":["UNSUPPORTED_BUNDLE"]},
+    {"id":"MV-02","modifiers":["alt_engine","stale_body","wrong_source"],"first":"2","codes":["BODY_DIGEST_MISMATCH","ARTIFACT_DIGEST_MISMATCH"]},
+    {"id":"MV-03","modifiers":["unknown_frame","wrong_source"],"first":"3","codes":["UNSUPPORTED_BUNDLE"]},
+    {"id":"MV-04","modifiers":["alt_engine","bad_range","wrong_source"],"first":"4c","codes":["INVALID_RANGE"],"path":["hard_clauses"]},
+    {"id":"MV-05","modifiers":["alt_engine","no_deliverable"],"first":"4b","codes":["INVALID_FRAMING"],"path":["body"]},
+    {"id":"MV-05-COMBINED","modifiers":["alt_engine","no_deliverable","bad_range","wrong_source"],"first":"4b","codes":["INVALID_FRAMING"],"path":["body"]},
+    {"id":"MV-05-STALE","modifiers":["no_deliverable","stale_body","wrong_source"],"first":"2","codes":["BODY_DIGEST_MISMATCH","ARTIFACT_DIGEST_MISMATCH"]},
+    {"id":"MV-05-LEXICAL","modifiers":["no_deliverable","bad_terminal","bad_range"],"first":"4a","codes":["INVALID_FRAMING"],"path":["body"]},
+    {"id":"MV-05-NUL","modifiers":["nul_frame","bad_range","wrong_source"],"first":"4a","codes":["INVALID_FRAMING"],"path":["body"]},
+    {"id":"MV-05-SCOPE","modifiers":["conflicting_scope","bad_range"],"first":"4b","codes":["INVALID_FRAMING"],"path":["body"]},
+    {"id":"MV-05-END-ZERO","modifiers":["no_deliverable","zero_end"],"first":"1","codes":["INVALID_ARTIFACT_SHAPE"]},
+    {"id":"MV-05-SOURCE","modifiers":["alt_engine","wrong_source"],"first":"5","codes":["SPEC_MISMATCH"]},
+    {"id":"MV-05-BUNDLE","modifiers":["alt_engine","expected_source"],"first":"6","codes":["BUNDLE_VERSION_MISMATCH"]},
+    {"id":"MV-05-OLD-RULES","modifiers":["old_rules"],"first":"3","codes":["UNSUPPORTED_BUNDLE"]}
+  ]
+}
